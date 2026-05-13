@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Offline AI</title>
+  <style>
+    body { font-family: Arial; background:#0f0f0f; color:white; }
+    #chat { height: 400px; overflow-y: auto; border:1px solid #333; padding:10px; }
+    input { width: 75%; padding:10px; }
+    button { padding:10px; }
+    .user { color: lightgreen; margin:5px 0; }
+    .bot { color: skyblue; margin:5px 0; }
+  </style>
+</head>
+<body>
+
+<h2>Offline AI Chatbot</h2>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type message..." />
+<button onclick="send()">Send</button>
+
+<script>
+function send() {
+  let input = document.getElementById("msg");
+  let chat = document.getElementById("chat");
+
+  let text = input.value.toLowerCase();
+  input.value = "";
+
+  chat.innerHTML += "<div class='user'>You: " + text + "</div>";
+
+  let reply = getReply(text);
+
+  chat.innerHTML += "<div class='bot'>Bot: " + reply + "</div>";
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function getReply(text) {
+
+  // Greetings
+  if (text.includes("hello") || text.includes("hi")) {
+    return "Hello! Main tumhara offline AI hoon 🤖";
+  }
+
+  // Name
+  if (text.includes("name")) {
+    return "Mera naam Offline AI hai 🙂";
+  }
+
+  // How are you
+  if (text.includes("how are you")) {
+    return "Main theek hoon! Tum sunao 😊";
+  }
+
+  // Time
+  if (text.includes("time")) {
+    return "Abhi ka time: " + new Date().toLocaleTimeString();
+  }
+
+  // Help
+  if (text.includes("help")) {
+    return "Main basic questions ka jawab de sakta hoon 🙂";
+  }
+
+  // Default
+  return "Mujhe samajh nahi aaya, thora simple likho 🙂";
+}
+</script>
+
+</body>
+</html>
